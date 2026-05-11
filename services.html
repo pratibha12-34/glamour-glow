@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Pricing | Glamour Glow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .service-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 1rem 0;
+        }
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .category-section { display: none; }
+        .category-section.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo">GLAMOUR GLOW</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="nav-btns" id="nav-auth-btns">
+            <a href="auth.html" class="btn btn-outline">Login</a>
+            <a href="auth.html" class="btn btn-primary">Join Us</a>
+        </div>
+    </nav>
+
+    <header class="text-center" style="padding-top: 150px; background: white;">
+        <h1 class="premium-font">Our Beauty Rituals</h1>
+        <p>Curated services to help you look and feel your best.</p>
+        
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showCategory('facial')">💆 Facial Works</button>
+            <button class="tab-btn" onclick="showCategory('mehandi')">💐 Bridal Mehandi</button>
+            <button class="tab-btn" onclick="showCategory('makeup')">💄 Makeup</button>
+            <button class="tab-btn" onclick="showCategory('threading')">✂️ Threading</button>
+            <button class="tab-btn" onclick="showCategory('waxing')">🌿 Waxing</button>
+        </div>
+    </header>
+
+    <section style="background: var(--blush); min-height: 600px;">
+        <!-- Facial Category -->
+        <div id="facial" class="category-section active">
+            <div class="service-grid" id="facial-list"></div>
+        </div>
+        <!-- Mehandi Category -->
+        <div id="mehandi" class="category-section">
+            <div class="service-grid" id="mehandi-list"></div>
+        </div>
+        <!-- Makeup Category -->
+        <div id="makeup" class="category-section">
+            <div class="service-grid" id="makeup-list"></div>
+        </div>
+        <!-- Threading Category -->
+        <div id="threading" class="category-section">
+            <div class="service-grid" id="threading-list"></div>
+        </div>
+        <!-- Waxing Category -->
+        <div id="waxing" class="category-section">
+            <div class="service-grid" id="waxing-list"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="copyright">&copy; 2024 Glamour Glow Salon.</div>
+    </footer>
+
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+    <script>
+        const servicesData = {
+            facial: [
+                { id: 'f1', name: 'Basic Facial', price: 499, time: '45 min', img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80' },
+                { id: 'f2', name: 'Cleanup Special', price: 799, time: '30 min', img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=500&q=80' },
+                { id: 'f3', name: 'Gold Radiant Facial', price: 1499, time: '60 min', img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80' },
+                { id: 'f4', name: 'Hydra Facial Pro', price: 2499, time: '90 min', img: 'https://images.unsplash.com/photo-1598440443997-32a30ed3ef9b?auto=format&fit=crop&w=500&q=80' }
+            ],
+            mehandi: [
+                { id: 'm1', name: 'Simple Design', price: 999, time: '1 hr', img: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a?auto=format&fit=crop&w=500&q=80' },
+                { id: 'm2', name: 'Full Hand Mehandi', price: 2499, time: '3 hr', img: 'https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&w=500&q=80' },
+                { id: 'm3', name: 'Bridal Full Mehandi', price: 4999, time: '6 hr', img: 'https://images.unsplash.com/photo-1589112285141-6979601d51da?auto=format&fit=crop&w=500&q=80' }
+            ],
+            makeup: [
+                { id: 'mu1', name: 'Party Makeup', price: 1499, time: '1 hr', img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=500&q=80' },
+                { id: 'mu2', name: 'HD Celebrity Look', price: 2999, time: '2 hr', img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=500&q=80' },
+                { id: 'mu3', name: 'Bridal Makeup', price: 8999, time: '4 hr', img: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=500&q=80' }
+            ],
+            threading: [
+                { id: 't1', name: 'Eyebrow Shaping', price: 50, time: '10 min', img: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=500&q=80' },
+                { id: 't2', name: 'Upper Lip', price: 30, time: '5 min', img: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=500&q=80' }
+            ],
+            waxing: [
+                { id: 'w1', name: 'Full Leg Wax', price: 499, time: '40 min', img: 'https://images.unsplash.com/photo-1598440443997-32a30ed3ef9b?auto=format&fit=crop&w=500&q=80' },
+                { id: 'w2', name: 'Full Body Wax', price: 1499, time: '2 hr', img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80' }
+            ]
+        };
+
+        function showCategory(cat) {
+            document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(cat).classList.add('active');
+            event.target.classList.add('active');
+            renderServices(cat);
+        }
+
+        function renderServices(cat) {
+            const container = document.getElementById(`${cat}-list`);
+            container.innerHTML = servicesData[cat].map(s => `
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('${s.img}')"></div>
+                    <div class="service-info">
+                        <div class="service-meta">
+                            <span><i class="material-icons" style="font-size: 1rem; vertical-align: middle;">schedule</i> ${s.time}</span>
+                            <span>ID: ${s.id}</span>
+                        </div>
+                        <h3 class="premium-font">${s.name}</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Professional treatment by expert therapists.</p>
+                        <div class="price-tag">₹${s.price}</div>
+                        <button onclick="handlePayment('${s.name}', ${s.price})" class="btn btn-primary" style="width: 100%;">Book Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initial render
+        renderServices('facial');
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses & Community | Glamour Glow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .community-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .post-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        .post-box textarea {
+            width: 100%;
+            height: 100px;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            resize: none;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+        .post-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .post-content {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .post-actions {
+            display: flex;
+            gap: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        .action-btn:hover, .action-btn.active {
+            color: var(--primary);
+        }
+        .course-badge {
+            background: var(--gold);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo">GLAMOUR GLOW</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="nav-btns" id="nav-auth-btns">
+            <a href="auth.html" class="btn btn-outline">Login</a>
+            <a href="auth.html" class="btn btn-primary">Join Us</a>
+        </div>
+    </nav>
+
+    <section style="padding-top: 120px;">
+        <div class="text-center">
+            <h1 class="premium-font">Upskill Your Talent</h1>
+            <p>Join our professional courses and be a part of our creative community.</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="course-badge">BEST SELLER</div>
+                <h3 class="premium-font" style="margin-top: 1rem;">Masterclass: Bridal Makeup</h3>
+                <p>3 Months | Weekly 4 Classes</p>
+                <div class="price-tag" style="font-size: 1.2rem;">₹14,999</div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="enroll('Bridal Masterclass')">Enroll Now</button>
+            </div>
+            <div class="card">
+                <div class="course-badge">POPULAR</div>
+                <h3 class="premium-font" style="margin-top: 1rem;">Skin Care Specialist</h3>
+                <p>1 Month | Weekly 3 Classes</p>
+                <div class="price-tag" style="font-size: 1.2rem;">₹8,999</div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="enroll('Skin Care Pro')">Enroll Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: white;">
+        <div class="community-container">
+            <h2 class="premium-font text-center">Community Feed</h2>
+            <div class="post-box" id="post-input-container">
+                <textarea id="post-text" placeholder="What's on your mind? Share your beauty tips..."></textarea>
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="btn btn-primary" onclick="createPost()">Post to Community</button>
+                </div>
+            </div>
+            
+            <div id="feed-container">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/courses.js"></script>
+</body>
+</html>

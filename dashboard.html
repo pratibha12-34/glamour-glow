@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Glamour Glow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 2rem;
+            border-right: 1px solid #eee;
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem;
+            background: var(--blush);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th { background: #f8f9fa; font-weight: 600; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--gray);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background: var(--blush);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo">GLAMOUR GLOW</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="nav-btns" id="nav-auth-btns">
+            <!-- Auth buttons injected by main.js -->
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <a href="#" class="sidebar-link active"><i class="material-icons">dashboard</i> Overview</a>
+            <a href="#" class="sidebar-link"><i class="material-icons">event_note</i> Bookings</a>
+            <a href="#" class="sidebar-link"><i class="material-icons">school</i> Courses</a>
+            <a href="profile.html" class="sidebar-link"><i class="material-icons">person</i> Profile</a>
+            <a href="#" onclick="logout()" class="sidebar-link" style="margin-top: auto; color: #F44336;"><i class="material-icons">logout</i> Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <h2 class="premium-font" id="dashboard-title">Loading Dashboard...</h2>
+            
+            <div id="admin-view" style="display: none;">
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <p style="color: var(--gray)">Total Bookings</p>
+                        <h3 style="font-size: 2rem; color: var(--primary)" id="total-bookings">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p style="color: var(--gray)">Total Revenue</p>
+                        <h3 style="font-size: 2rem; color: var(--gold)" id="total-revenue">₹0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p style="color: var(--gray)">Active Users</p>
+                        <h3 style="font-size: 2rem; color: var(--dark)" id="total-users">0</h3>
+                    </div>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 2fr 1fr;">
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 1rem;">Weekly Appointments</h3>
+                        <canvas id="appointmentsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 1rem;">Service Distribution</h3>
+                        <canvas id="serviceChart"></canvas>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem;">Recent Transactions</h3>
+                <table id="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-body"></tbody>
+                </table>
+            </div>
+
+            <div id="user-view" style="display: none;">
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <p style="color: var(--gray)">My Bookings</p>
+                        <h3 style="font-size: 2rem; color: var(--primary)" id="user-bookings-count">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p style="color: var(--gray)">Courses Enrolled</p>
+                        <h3 style="font-size: 2rem; color: var(--gold)" id="user-courses-count">0</h3>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem;">My Booking History</h3>
+                <table id="user-bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-bookings-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
